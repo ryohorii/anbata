@@ -71,7 +71,8 @@ impl TryFrom<usize> for UserAction {
             0x78 => UserAction::Function(Function::Nine), // VK_F9
             0x79 => UserAction::Function(Function::Ten), // VK_F10
 
-            0xF3 | 0xF4 => UserAction::ToggleInputMode, // Zenkaku/Hankaku
+            // IME toggle: VK_CAPITAL | VK_IME_ON | VK_KANJI | VK_IME_OFF | VK_OEM_AUTO | VK_OEM_ENLW
+            0x14 | 0x16 | 0x19 | 0x1A | 0xF3 | 0xF4 => UserAction::ToggleInputMode,
 
             _ => {
                 let key_state = {
